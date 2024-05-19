@@ -32,7 +32,7 @@ class CopywriterMistralModel(QwakModel):
         model_save_dir: str = "./model",
         model_type: str = "mistralai/Mistral-7B-Instruct-v0.1",
         comet_artifact_name: str = "cleaned_posts",
-        config_file: str = "./finetuning/config.yaml",
+        config_file: str = "./finetuning_model/config.yaml",
     ):
         self._prep_environment()
         self.experiment = None
@@ -166,7 +166,7 @@ class CopywriterMistralModel(QwakModel):
         )
         logging.info("Initialized model trainer")
         self.trainer.train()
-        logging.info("Finished model finetuning!")
+        logging.info("Finished model finetuning_model!")
         self.trainer.save_model(self.model_save_dir)
         logging.info(f"Finished saving model to {self.model_save_dir}")
         self.experiment.end()

@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 
 from finetuning.settings import settings
 class DatasetClient:
-    def __init__(self, output_dir: str = "./finetuning"):
+    def __init__(self, output_dir: str = "./finetuning_model"):
         self.project = settings.COMET_PROJECT
         self.api_key = settings.COMET_API_KEY
         self.experiment = Experiment(
