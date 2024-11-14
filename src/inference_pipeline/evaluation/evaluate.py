@@ -1,36 +1,28 @@
 import argparse
 
+from config import settings
 from core.logger_utils import get_logger
 from core.opik_utils import create_dataset_from_artifacts
 from llm_twin import LLMTwin
 from opik.evaluation import evaluate
-from opik.evaluation.metrics import (
-    ContextPrecision,
-    ContextRecall,
-    Hallucination,
-    LevenshteinRatio,
-    Moderation,
-)
+from opik.evaluation.metrics import Hallucination, LevenshteinRatio, Moderation
 
-from config import settings
-from evaluation import Style
+from .style import Style
 
 logger = get_logger(__name__)
 
 
 def evaluation_task(x: dict) -> dict:
-    inference_pipeline = LLMTwin(mock=True)
+    inference_pipeline = LLMTwin(mock=False)
     result = inference_pipeline.generate(
         query=x["instruction"],
-        enable_rag=True,
+        enable_rag=False,
     )
     answer = result["answer"]
-    context = result["context"]
 
     return {
         "input": x["instruction"],
         "output": answer,
-        "context": context,
         "expected_output": x["content"],
         "reference": x["content"],
     }
@@ -55,7 +47,6 @@ def main() -> None:
         dataset_name="LLMTwinArtifactTestDataset",
         artifact_names=[
             "articles-instruct-dataset",
-            "posts-instruct-dataset",
             "repositories-instruct-dataset",
         ],
     )
@@ -70,8 +61,6 @@ def main() -> None:
         LevenshteinRatio(),
         Hallucination(),
         Moderation(),
-        ContextRecall(),
-        ContextPrecision(),
         Style(),
     ]
     evaluate(
